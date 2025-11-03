@@ -1,0 +1,18 @@
+global:
+  env_name: prod
+
+server:
+  app: my_app          # 应用名
+  server: my_server    # 服务名
+  bin_path: ./         # 可执行文件路径
+  conf_path: ./        # 配置文件路径
+  data_path: ./        # 数据文件路径
+
+plugins:
+  log:
+    default:
+      - name: default
+        level: debug
+        pattern: "[%Y-%m-%d %H:%M:%S.%e][%n][%l][%t] %v"
+        sink: console
+        flush: true

@@ -1,0 +1,16 @@
+[Unit]
+Description=My File Server (tRPC)
+After=network.target
+
+[Service]
+Type=simple
+User=file_srv
+Group=file_srv
+WorkingDirectory=/opt/file_server
+ExecStart=/opt/file_server/file_server
+Restart=on-failure
+LimitNOFILE=65535
+Environment=TZ=UTC
+
+[Install]
+WantedBy=multi-user.target
